@@ -469,6 +469,15 @@ a:hover {
 }
 
 @media print {
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --text: #111827;
+    --text-muted: #4b5563;
+    --text-subtle: #6b7280;
+    --border: #d4d4d8;
+  }
+
   * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
