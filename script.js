@@ -28,9 +28,25 @@
     });
   }
 
+  // Garantir tema claro ao imprimir / salvar PDF (inclusive via Ctrl+P)
+  let themeBeforePrint = null;
+  window.addEventListener("beforeprint", () => {
+    themeBeforePrint = root.getAttribute("data-theme");
+    root.setAttribute("data-theme", "light");
+  });
+
+  window.addEventListener("afterprint", () => {
+    if (themeBeforePrint) {
+      root.setAttribute("data-theme", themeBeforePrint);
+      themeBeforePrint = null;
+    }
+  });
+
   // Imprimir / Salvar como PDF
   if (printBtn) {
     printBtn.addEventListener("click", () => {
+      themeBeforePrint = root.getAttribute("data-theme");
+      root.setAttribute("data-theme", "light");
       window.print();
     });
   }
